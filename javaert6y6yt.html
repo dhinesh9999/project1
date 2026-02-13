@@ -1,0 +1,43 @@
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Mini Calendar&lt;/title&gt;
+&lt;style&gt;
+body{text-align:center;font-family:sans-serif;}
+#cal{display:grid;grid-template-columns:repeat(7,30px);gap:2px;justify-content:center;}
+.day,.date{padding:5px;background:#eee;}
+.today{background:#2196f3;color:#fff;}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;button onclick=&quot;c(-1)&quot;&gt;←&lt;/button&gt;&lt;span id=&quot;m&quot;&gt;&lt;/span&gt;&lt;button onclick=&quot;c(1)&quot;&gt;→&lt;/button&gt;
+&lt;div id=&quot;cal&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+let d=new Date();
+const days=[&#39;Sun&#39;,&#39;Mon&#39;,&#39;Tue&#39;,&#39;Wed&#39;,&#39;Thu&#39;,&#39;Fri&#39;,&#39;Sat&#39;];
+const cal=document.getElementById(&#39;cal&#39;);
+const m=document.getElementById(&#39;m&#39;);
+
+function r(){
+m.textContent=d.toLocaleDateString(&#39;default&#39;,{month:&#39;long&#39;,year:&#39;numeric&#39;});
+cal.innerHTML=days.map(day=&gt;`&lt;div class=day&gt;${day}&lt;/div&gt;`).join(&#39;&#39;);
+let f=new Date(d.getFullYear(),d.getMonth(),1).getDay();
+let n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+let t=new Date();
+
+cal.innerHTML+=Array(f).fill(&#39;&lt;div&gt;&lt;/div&gt;&#39;).join(&#39;&#39;);
+for(let i=1;i&lt;=n;i++){
+let c=&#39;date&#39;+(i===t.getDate()&amp;&amp;d.getMonth()===t.getMonth()&amp;&amp;d.getFullYear()===t.getFullYear()?&#39;
+today&#39;:&#39;&#39;);
+cal.innerHTML+=`&lt;div class=&quot;${c}&quot;&gt;${i}&lt;/div&gt;`;
+}
+}
+
+function c(x){d.setMonth(d.getMonth()+x);r();}
+r();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;

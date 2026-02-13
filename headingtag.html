@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Calendar</title>
+<style>
+  body{text-align:center;font-family:sans-serif;}
+  #cal{display:grid;grid-template-columns:repeat(7,30px);gap:2px;}
+  .day,.date{padding:5px;background:#eee;}
+  .today{background:#2196f3;color:#fff;}
+</style>
+</head>
+<body>
+<button onclick="c(-1)">←</button><span id="m"></span><button onclick="c(1)">→</button>
+<div id="cal"></div>
+
+<script>
+let d=new Date(),days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],cal=document.getElementById('cal'),m=document.getElementById('m');
+function r(){
+  m.textContent=d.toLocaleDateString('default',{month:'long',year:'numeric'});
+  let f=new Date(d.getFullYear(),d.getMonth(),1).getDay(),n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),t=new Date();
+  cal.innerHTML=days.map(day=>`<div class="day">${day}</div>`).join('');
+  cal.innerHTML+=Array(f).fill('<div></div>').join('');
+  for(let i=1;i<=n;i++){
+    cal.innerHTML+=`<div class="date${i===t.getDate()&&d.getMonth()===t.getMonth()?' today':''}">${i}</div>`;
+  }
+}
+function c(x){d.setMonth(d.getMonth()+x);r();}
+r();
+</script>
+</body>
+</html>
